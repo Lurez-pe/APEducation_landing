@@ -80,3 +80,63 @@ export interface PackageInfo {
 }
 
 export type MathPackage = PackageInfo;
+
+export type SummerAccent = 'amber' | 'magenta' | 'purple' | 'teal';
+
+export interface SummerShift {
+  id: 'manana' | 'tarde';
+  label: string;
+  time: string;
+}
+
+export interface SummerGroup {
+  id: string;
+  shortLabel: string;
+  title: string;
+  stage: 'Primaria' | 'Secundaria';
+  days: string;
+  shifts: SummerShift[];
+  summary: string;
+  highlights: string[];
+  iconName: 'Rocket' | 'BookOpen' | 'Laptop' | 'Atom';
+  accent: SummerAccent;
+}
+
+export interface SummerIncludeItem {
+  id: string;
+  title: string;
+  badge: string;
+  description: string;
+  iconName: 'Atom' | 'Users' | 'FileCheck2';
+  accent: SummerAccent;
+}
+
+export interface SummerBenefitItem {
+  id: string;
+  partner: string;
+  headline: string;
+  discountBadge: string;
+  description: string;
+  accent: SummerAccent;
+}
+
+export interface SummerFlyer {
+  id: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  alt: string;
+}
+
+export interface SummerCampMeta {
+  campName: string;
+  badge: string;
+  startDate: string;
+  duration: string;
+  maxStudents: number;
+  presalePrice: string;
+  regularPrice: string;
+  savingsLabel: string;
+  presaleDeadline: string;
+  timezoneNote: string;
+}

@@ -1,4 +1,17 @@
-﻿import { Testimonial, FaqItem, MethodPhase, Announcement, HeroSlide, ProgramInfo, PackageInfo } from './types';
+﻿import {
+  Testimonial,
+  FaqItem,
+  MethodPhase,
+  Announcement,
+  HeroSlide,
+  ProgramInfo,
+  PackageInfo,
+  SummerCampMeta,
+  SummerGroup,
+  SummerIncludeItem,
+  SummerBenefitItem,
+  SummerFlyer,
+} from './types';
 import { WHATSAPP_DISPLAY } from './site';
 
 export const PROGRAMS: ProgramInfo[] = [
@@ -6,8 +19,8 @@ export const PROGRAMS: ProgramInfo[] = [
     key: 'ciclo-de-verano-2027',
     title: 'Ciclo de Verano 2027',
     description:
-      'Una experiencia para aprender, crear y divertirse durante las vacaciones. Actividades dinámicas que combinan aprendizaje, creatividad, tecnología y retos para comenzar el nuevo año con nuevas habilidades.',
-    tagline: 'Vacaciones que también inspiran.',
+      'Campamento Virtual Matemática STEAM de 7 semanas con grupos reducidos por grado, 4 talleres STEAM extracurriculares, refuerzo semanal de Gramática y beneficios exclusivos para toda la familia.',
+    tagline: 'Inicio 11 de enero · Vacaciones que también inspiran.',
     image: 'assets/programas/ciclo_verano.webp',
     route: '/programas/ciclo-de-verano-2027',
     tone: 'from-[#FFB600] to-[#FE007A]',
@@ -89,6 +102,179 @@ export const MATH_PACKAGES: PackageInfo[] = [
     tone: 'from-[#FFB600] to-[#FE007A]',
     symbol: '∑',
     image: 'assets/programas/adelanto_avanzado.png',
+  },
+];
+
+export const SUMMER_CAMP_META: SummerCampMeta = {
+  campName: 'Summer Camp 2027',
+  badge: 'Campamento Virtual · Matemática STEAM',
+  startDate: '11 de enero',
+  duration: '7 semanas',
+  maxStudents: 8,
+  presalePrice: 'S/. 499',
+  regularPrice: 'S/. 599',
+  savingsLabel: 'Ahorra S/. 100',
+  presaleDeadline: 'Preventa hasta el 20 dic.',
+  timezoneNote: 'Hora Perú (UTC-5)',
+};
+
+export const SUMMER_GROUPS: SummerGroup[] = [
+  {
+    id: 'primaria-3-4',
+    shortLabel: '3.º y 4.º Primaria',
+    title: '3.º y 4.º de Primaria',
+    stage: 'Primaria',
+    days: 'Lunes, miércoles y viernes',
+    shifts: [{ id: 'manana', label: 'Turno mañana', time: '10:00 a. m. – 12:00 p. m.' }],
+    summary:
+      'Fortalece bases matemáticas con retos visuales, juegos lógicos y proyectos STEAM guiados paso a paso.',
+    highlights: [
+      'Clases 100% en vivo durante 7 semanas (inicio 11 de enero).',
+      'Grupos reducidos de máximo 8 estudiantes por clase.',
+      '4 talleres STEAM extracurriculares + 1 sesión semanal de Gramática.',
+    ],
+    iconName: 'Rocket',
+    accent: 'amber',
+  },
+  {
+    id: 'primaria-5-6',
+    shortLabel: '5.º y 6.º Primaria',
+    title: '5.º y 6.º de Primaria',
+    stage: 'Primaria',
+    days: 'Lunes, miércoles y viernes',
+    shifts: [
+      { id: 'manana', label: 'Turno mañana', time: '10:00 a. m. – 12:00 p. m.' },
+      { id: 'tarde', label: 'Turno tarde', time: '4:00 p. m. – 6:00 p. m.' },
+    ],
+    summary:
+      'Consolida el razonamiento matemático para la transición a secundaria con opción de turno mañana o tarde.',
+    highlights: [
+      'Elige entre turno mañana o turno tarde según la rutina familiar.',
+      'Grupos reducidos de máximo 8 estudiantes por clase.',
+      '4 talleres STEAM extracurriculares + 1 sesión semanal de Gramática.',
+    ],
+    iconName: 'BookOpen',
+    accent: 'magenta',
+  },
+  {
+    id: 'secundaria-1-2',
+    shortLabel: '1.º y 2.º Secundaria',
+    title: '1.º y 2.º de Secundaria',
+    stage: 'Secundaria',
+    days: 'Martes, jueves y viernes',
+    shifts: [
+      { id: 'manana', label: 'Turno mañana', time: '10:00 a. m. – 12:00 p. m.' },
+      { id: 'tarde', label: 'Turno tarde', time: '5:00 p. m. – 7:00 p. m.' },
+    ],
+    summary:
+      'Desarrolla pensamiento analítico, resolución de problemas y creatividad tecnológica en turno mañana o tarde.',
+    highlights: [
+      'Dos opciones de horario (mañana o tarde) en clases 100% en vivo.',
+      'Grupos reducidos de máximo 8 estudiantes por clase.',
+      '4 talleres STEAM extracurriculares + 1 sesión semanal de Gramática.',
+    ],
+    iconName: 'Laptop',
+    accent: 'purple',
+  },
+  {
+    id: 'secundaria-3-5',
+    shortLabel: '3.º a 5.º Secundaria',
+    title: '3.º a 5.º de Secundaria',
+    stage: 'Secundaria',
+    days: 'Martes, jueves y viernes',
+    shifts: [{ id: 'manana', label: 'Turno mañana', time: '10:00 a. m. – 12:00 p. m.' }],
+    summary:
+      'Profundiza en matemática de mayor rigor, modelado y retos científicos que preparan para la etapa preuniversitaria.',
+    highlights: [
+      '7 semanas de entrenamiento matemático y proyectos STEAM aplicados.',
+      'Grupos reducidos de máximo 8 estudiantes por clase.',
+      '4 talleres STEAM extracurriculares + 1 sesión semanal de Gramática.',
+    ],
+    iconName: 'Atom',
+    accent: 'teal',
+  },
+];
+
+export const SUMMER_INCLUDES: SummerIncludeItem[] = [
+  {
+    id: 'experiencias-steam',
+    title: 'Experiencias STEAM',
+    badge: '4 talleres extracurriculares',
+    description:
+      '4 talleres STEAM extracurriculares en Ciencia, Tecnología, Ingeniería, Arte y Matemática.',
+    iconName: 'Atom',
+    accent: 'purple',
+  },
+  {
+    id: 'aprendizaje-personalizado',
+    title: 'Aprendizaje personalizado',
+    badge: 'Máx. 8 estudiantes',
+    description:
+      'Grupos reducidos de máximo 8 estudiantes por clase para acompañar el ritmo real de cada alumno.',
+    iconName: 'Users',
+    accent: 'amber',
+  },
+  {
+    id: 'refuerzo-academico',
+    title: 'Refuerzo académico',
+    badge: '1 sesión semanal',
+    description:
+      '1 sesión grupal semanal de Gramática incluida dentro del paquete de clases.',
+    iconName: 'FileCheck2',
+    accent: 'teal',
+  },
+];
+
+export const SUMMER_BENEFITS: SummerBenefitItem[] = [
+  {
+    id: 'interactua',
+    partner: 'InterActúa',
+    headline: 'Bienestar emocional para toda la familia.',
+    discountBadge: '10% de descuento',
+    description: 'Obtén 10% de descuento en consultas y terapias psicológicas.',
+    accent: 'magenta',
+  },
+  {
+    id: 'michigan-english',
+    partner: 'Michigan English Center',
+    headline: '¡El inglés abre nuevas oportunidades!',
+    discountBadge: 'Hasta 70% de descuento',
+    description:
+      'Hasta 70% de descuento en cursos de inglés durante 10 meses para alumnos y padres de familia.',
+    accent: 'purple',
+  },
+  {
+    id: 'velora-patinaje',
+    partner: 'Vélora Patinaje Artístico',
+    headline: '¡Descubre tu pasión sobre ruedas!',
+    discountBadge: 'Descuentos exclusivos',
+    description:
+      'Descuentos exclusivos en clases de patinaje artístico para alumnos y padres de familia.',
+    accent: 'teal',
+  },
+];
+
+export const SUMMER_FLYERS: SummerFlyer[] = [
+  {
+    id: 'grupos',
+    title: 'Grupos y horarios',
+    subtitle: '4 grupos por grado, turnos, duración y tarifa de preventa',
+    image: 'assets/programas/verano_2027/Verano_Grupos.jpeg',
+    alt: 'Flyer oficial de grupos y horarios del Campamento Virtual Matemática STEAM Verano 2027',
+  },
+  {
+    id: 'talleres',
+    title: 'Qué incluye tu paquete',
+    subtitle: '4 talleres STEAM, grupos de máx. 8 y refuerzo de Gramática',
+    image: 'assets/programas/verano_2027/Verano_talleres.jpeg',
+    alt: 'Flyer oficial de experiencias STEAM y refuerzo académico del Verano 2027',
+  },
+  {
+    id: 'beneficios',
+    title: 'Beneficios de comunidad',
+    subtitle: 'Alianzas con InterActúa, Michigan English Center y Vélora',
+    image: 'assets/programas/verano_2027/Verano_beneficios.jpeg',
+    alt: 'Flyer oficial de beneficios de comunidad del Verano 2027',
   },
 ];
 
