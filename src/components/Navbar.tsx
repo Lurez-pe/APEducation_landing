@@ -79,6 +79,9 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode, onToggleTheme }) => {
           <ScrollLink to="#anuncios" className={navLinkClass(solid)}>
             Anuncios
           </ScrollLink>
+          <Link to="/blog" className={navLinkClass(solid)}>
+            Blog
+          </Link>
           <ScrollLink to="#comunidad" className={navLinkClass(solid)}>
             Comunidad
           </ScrollLink>

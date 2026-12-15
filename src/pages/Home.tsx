@@ -1,5 +1,6 @@
 import React from 'react';
 import { Hero } from '../components/Hero';
+import { Seo } from '../components/Seo';
 import { Manifesto } from '../components/Manifesto';
 import { Pillars } from '../components/Pillars';
 import { WhyAP } from '../components/WhyAP';
@@ -14,6 +15,12 @@ import { ContactSection } from '../components/ContactSection';
 export const Home: React.FC = () => {
   return (
     <>
+      <Seo
+        title="AP Education | Aprende. Crea. Innova. Transforma."
+        description="Plataforma educativa de vanguardia en matemáticas, comunicación efectiva y metodología STEAM. Aprende, crea, innova y transforma."
+        path="/"
+      />
+
       {/* 2. Hero Section */}
       <Hero />
 

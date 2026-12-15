@@ -1,9 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { ANNOUNCEMENTS } from '../data';
+import { Link } from 'react-router-dom';
+import { getActiveAnnouncements } from '../data';
 import { Announcement } from '../types';
 import { AnnouncementCard } from './AnnouncementCard';
 import { AnnouncementModal } from './AnnouncementModal';
+
+const announcements = getActiveAnnouncements();
 
 const FOCUS_INTERVAL_MS = 2500;
 const TRANSITION_DURATION_MS = 1400;
@@ -30,7 +33,7 @@ export const Announcements: React.FC = () => {
 
   const moveCarousel = (direction: number) => {
     pauseAutoplay();
-    setActiveIndex((current) => (current + direction + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length);
+    setActiveIndex((current) => (current + direction + announcements.length) % announcements.length);
   };
 
   const selectCarouselItem = (index: number) => {
@@ -45,7 +48,7 @@ export const Announcements: React.FC = () => {
       if (Date.now() < pauseUntil.current) return;
       if (modalOpen.current) return;
       if (transitionTimer.current) return;
-      setActiveIndex((current) => (current + 1) % ANNOUNCEMENTS.length);
+      setActiveIndex((current) => (current + 1) % announcements.length);
       transitionTimer.current = window.setTimeout(() => {
         transitionTimer.current = null;
       }, TRANSITION_DURATION_MS);
@@ -124,6 +127,13 @@ export const Announcements: React.FC = () => {
           <h2 className="font-heading font-bold text-3xl sm:text-4xl bg-gradient-to-r from-[#4705ED] via-[#FE007A] to-[#00E19B] bg-clip-text text-transparent mt-2 mb-4">
             Anuncios y Convocatorias
           </h2>
+          <Link
+            to="/anuncios"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#4705ED] dark:text-[#00E19B] hover:text-[#FE007A] transition-colors"
+          >
+            Ver todos los anuncios
+            <ChevronRight className="w-4 h-4" />
+          </Link>
         </div>
 
         <div
@@ -141,13 +151,13 @@ export const Announcements: React.FC = () => {
           </button>
 
           <div className="relative min-h-[620px]">
-            {ANNOUNCEMENTS.map((announcement, index) => {
+            {announcements.map((announcement, index) => {
               const rawOffset = index - activeIndex;
               const offset =
-                rawOffset > ANNOUNCEMENTS.length / 2
-                  ? rawOffset - ANNOUNCEMENTS.length
-                  : rawOffset < -ANNOUNCEMENTS.length / 2
-                    ? rawOffset + ANNOUNCEMENTS.length
+                rawOffset > announcements.length / 2
+                  ? rawOffset - announcements.length
+                  : rawOffset < -announcements.length / 2
+                    ? rawOffset + announcements.length
                     : rawOffset;
               const distance = Math.abs(offset);
               const isActive = offset === 0;
@@ -190,7 +200,7 @@ export const Announcements: React.FC = () => {
           </button>
 
           <div className="flex justify-center gap-2 mt-6" aria-label="Indicadores de anuncios">
-            {ANNOUNCEMENTS.map((announcement, index) => (
+            {announcements.map((announcement, index) => (
               <button
                 key={announcement.id}
                 type="button"

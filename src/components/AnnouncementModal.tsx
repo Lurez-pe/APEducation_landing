@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { Calendar, MapPin, ArrowUpRight } from 'lucide-react';
+import { Calendar, MapPin, ArrowUpRight, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Announcement } from '../types';
 import { badgeStyles } from './announcementStyles';
 
@@ -31,6 +32,15 @@ export const AnnouncementModal: React.FC<AnnouncementModalProps> = ({ announceme
         className="relative flex max-h-[calc(100dvh-0.75rem)] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-xl dark:border-[#232252] dark:bg-[#151433] sm:max-h-[calc(100dvh-1rem)]"
         onClick={(event) => event.stopPropagation()}
       >
+        <button
+          id="close-announcement-modal-btn"
+          onClick={onClose}
+          autoFocus
+          className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#1C1C42]/10 text-[#1C1C42] transition-colors hover:bg-[#1C1C42]/20 dark:text-white cursor-pointer"
+          aria-label="Cerrar anuncio"
+        >
+          <X className="h-4 w-4" />
+        </button>
         {/* Modal Content — show full description/info, scrollable */}
         <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
           <div className="flex flex-col gap-4 p-4 sm:p-6">
@@ -54,17 +64,27 @@ export const AnnouncementModal: React.FC<AnnouncementModalProps> = ({ announceme
                 <MapPin className="w-4 h-4 text-[#00E19B] flex-shrink-0" />
                 {announcement.meta}
               </span>
-              {announcement.cta && (
-                <a
-                  href={announcement.cta.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#FE007A] px-6 py-2.5 text-sm font-bold text-white shadow-md hover:bg-[#e0006c] transition-all"
+              <div className="flex flex-wrap items-center gap-2">
+                {announcement.cta && (
+                  <a
+                    href={announcement.cta.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#FE007A] px-5 py-2.5 text-sm font-bold text-white shadow-md hover:bg-[#e0006c] transition-all"
+                  >
+                    {announcement.cta.label}
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                )}
+                <Link
+                  to={`/anuncios/${announcement.slug}`}
+                  onClick={onClose}
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#4705ED]/30 px-5 py-2.5 text-sm font-bold text-[#4705ED] transition-colors hover:bg-[#4705ED] hover:text-white dark:border-[#00E19B]/40 dark:text-[#00E19B] dark:hover:bg-[#00E19B] dark:hover:text-[#0D0C22]"
                 >
-                  {announcement.cta.label}
+                  Ver página completa
                   <ArrowUpRight className="w-4 h-4" />
-                </a>
-              )}
+                </Link>
+              </div>
             </div>
           </div>
         </div>

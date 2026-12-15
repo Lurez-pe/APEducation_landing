@@ -2,6 +2,10 @@ export const WHATSAPP_NUMBER = '51951847956';
 
 export const WHATSAPP_DISPLAY = '+51 951 847 956';
 
+export const SITE_URL = 'https://apeducationlatam.com';
+
+export const SITE_NAME = 'AP Education';
+
 export const whatsappUrl = (message?: string): string =>
   message
     ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`

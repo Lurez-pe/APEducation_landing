@@ -34,6 +34,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Ensure Chrome for prerender
+        run: npx puppeteer browsers install chrome
+
       - name: Build project
         run: npm run build
 

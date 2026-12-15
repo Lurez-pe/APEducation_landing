@@ -1,7 +1,17 @@
-﻿import { Testimonial, FaqItem, MethodPhase, Announcement, HeroSlide, ProgramInfo, MathPackage } from './types';
+﻿import { Testimonial, FaqItem, MethodPhase, Announcement, HeroSlide, ProgramInfo, PackageInfo } from './types';
 import { WHATSAPP_DISPLAY } from './site';
 
 export const PROGRAMS: ProgramInfo[] = [
+  {
+    key: 'ciclo-de-verano-2027',
+    title: 'Ciclo de Verano 2027',
+    description:
+      'Una experiencia para aprender, crear y divertirse durante las vacaciones. Actividades dinámicas que combinan aprendizaje, creatividad, tecnología y retos para comenzar el nuevo año con nuevas habilidades.',
+    tagline: 'Vacaciones que también inspiran.',
+    image: 'assets/programas/ciclo_verano.webp',
+    route: '/programas/ciclo-de-verano-2027',
+    tone: 'from-[#FFB600] to-[#FE007A]',
+  },
   {
     key: 'ciclo-escolar',
     title: 'Ciclo Escolar',
@@ -23,16 +33,6 @@ export const PROGRAMS: ProgramInfo[] = [
     tone: 'from-[#FE007A] to-[#4705ED]',
   },
   {
-    key: 'ciclo-de-verano-2027',
-    title: 'Ciclo de Verano 2027',
-    description:
-      'Una experiencia para aprender, crear y divertirse durante las vacaciones. Actividades dinámicas que combinan aprendizaje, creatividad, tecnología y retos para comenzar el nuevo año con nuevas habilidades.',
-    tagline: 'Vacaciones que también inspiran.',
-    image: 'assets/programas/ciclo_verano.webp',
-    route: '/programas/ciclo-de-verano-2027',
-    tone: 'from-[#FFB600] to-[#FE007A]',
-  },
-  {
     key: 'conversation',
     title: 'Conversation Class',
     description:
@@ -44,7 +44,7 @@ export const PROGRAMS: ProgramInfo[] = [
   },
 ];
 
-export const MATH_PACKAGES: MathPackage[] = [
+export const MATH_PACKAGES: PackageInfo[] = [
   {
     id: 'refuerzo-escolar',
     title: 'Refuerzo Escolar',
@@ -89,6 +89,51 @@ export const MATH_PACKAGES: MathPackage[] = [
     tone: 'from-[#FFB600] to-[#FE007A]',
     symbol: '∑',
     image: 'assets/programas/adelanto_avanzado.png',
+  },
+];
+
+export const SUMMER_PACKAGES: PackageInfo[] = [
+  {
+    id: 'verano-exploradores',
+    title: 'Exploradores',
+    audience: 'Estudiantes de 6 a 8 años',
+    description:
+      'Un verano para descubrir el mundo a través del juego, la experimentación y la creatividad, fortaleciendo las bases del aprendizaje.',
+    benefits: [
+      'Aprender jugando y experimentando.',
+      'Despertar la curiosidad y la creatividad.',
+      'Desarrollar habilidades para el nuevo año.',
+    ],
+    tone: 'from-[#FFB600] to-[#FE007A]',
+    symbol: '★',
+  },
+  {
+    id: 'verano-creadores',
+    title: 'Creadores',
+    audience: 'Estudiantes de 9 a 11 años',
+    description:
+      'Una experiencia para imaginar, construir y resolver retos combinando tecnología, arte y proyectos que despiertan la innovación.',
+    benefits: [
+      'Crear proyectos propios.',
+      'Explorar tecnología y STEAM.',
+      'Fortalecer el trabajo en equipo.',
+    ],
+    tone: 'from-[#FE007A] to-[#4705ED]',
+    symbol: '▲',
+  },
+  {
+    id: 'verano-innovadores',
+    title: 'Innovadores',
+    audience: 'Estudiantes de 12 a 15 años',
+    description:
+      'Un espacio para llevar sus ideas más lejos, desarrollando pensamiento crítico, autonomía y habilidades para los nuevos desafíos.',
+    benefits: [
+      'Desarrollar pensamiento crítico.',
+      'Impulsar la autonomía y la iniciativa.',
+      'Prepararse para los retos del nuevo año.',
+    ],
+    tone: 'from-[#4705ED] to-[#00E19B]',
+    symbol: '◆',
   },
 ];
 
@@ -271,6 +316,7 @@ export const HERO_SLIDES: HeroSlide[] = [
 export const ANNOUNCEMENTS: Announcement[] = [
   {
     id: 'acompañar-sin-perseguir',
+    slug: 'capacitacion-abp-del-problema-al-prototipo',
     type: 'Gratuito',
     date: '16 de noviembre · 7:00 p. m.',
     title: 'Aprendizaje Basado en Proyectos (ABP): Del problema al prototipo',
@@ -296,6 +342,7 @@ export const ANNOUNCEMENTS: Announcement[] = [
   },
   {
     id: 'anuncio-equipo-nasa',
+    slug: 'equipo-nasa',
     type: 'Anuncio',
     date: 'Inscripciones cerradas',
     title: 'Anuncio del Equipo NASA',
@@ -306,6 +353,7 @@ export const ANNOUNCEMENTS: Announcement[] = [
   },
   {
     id: 'convocatoria-equipo-nasa',
+    slug: 'comunidad-mentoras-stem',
     type: 'Anuncio',
     date: 'Inscripciones abiertas',
     title: 'Comunidad Mentoras STEM',
@@ -315,3 +363,20 @@ export const ANNOUNCEMENTS: Announcement[] = [
     image: 'assets/anuncios/mentoras_stem.jpeg',
   },
 ];
+
+const endOfDay = (value: string): number => new Date(`${value}T23:59:59`).getTime();
+
+export const isAnnouncementActive = (announcement: Announcement, now: number = Date.now()): boolean => {
+  if (announcement.published === false) return false;
+  if (announcement.expiresAt) {
+    const limit = endOfDay(announcement.expiresAt);
+    if (!Number.isNaN(limit) && limit < now) return false;
+  }
+  return true;
+};
+
+export const getActiveAnnouncements = (now: number = Date.now()): Announcement[] =>
+  ANNOUNCEMENTS.filter((announcement) => isAnnouncementActive(announcement, now));
+
+export const getAnnouncementBySlug = (slug: string): Announcement | undefined =>
+  ANNOUNCEMENTS.find((announcement) => announcement.slug === slug);

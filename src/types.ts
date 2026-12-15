@@ -33,6 +33,7 @@ export interface AnnouncementCta {
 
 export interface Announcement {
   id: string;
+  slug: string;
   type: AnnouncementType;
   date: string;
   title: string;
@@ -42,6 +43,8 @@ export interface Announcement {
   video?: string;
   cta?: AnnouncementCta | null;
   featured?: boolean;
+  published?: boolean;
+  expiresAt?: string;
 }
 
 /** Slide del hero de portada. Seccion independiente de Announcement. */
@@ -65,7 +68,7 @@ export interface ProgramInfo {
   tone: string;
 }
 
-export interface MathPackage {
+export interface PackageInfo {
   id: string;
   title: string;
   audience: string;
@@ -73,5 +76,7 @@ export interface MathPackage {
   benefits: string[];
   tone: string;
   symbol: string;
-  image: string;
+  image?: string;
 }
+
+export type MathPackage = PackageInfo;
