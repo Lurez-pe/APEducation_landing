@@ -445,6 +445,16 @@ export const FAQS: FaqItem[] = [
  */
 export const HERO_SLIDES: HeroSlide[] = [
   {
+    id: 'summer-camp-2027',
+    title: 'SUMMER CAMP 2027',
+    subtitle: 'Campamento Virtual · Matemática STEAM',
+    description:
+      'Iniciamos el 11 de enero con 7 semanas de clases en vivo, 4 grupos por grado, 4 talleres STEAM extracurriculares y preventa de S/. 499 hasta el 20 de diciembre.',
+    imageHeroDesktop: 'assets/hero/hero_verano.webp',
+    imageHeroMobile: 'assets/hero/hero_verano_m.webp',
+    imageHeroMobileTall: 'assets/hero/hero_verano_mt.webp',
+  },
+  {
     id: 'nasa-space-apps-2026',
     title: 'Impulsamos el talento que transforma el futuro:',
     description:
