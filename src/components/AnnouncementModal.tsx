@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Calendar, MapPin, ArrowUpRight, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Announcement } from '../types';
-import { badgeStyles } from './announcementStyles';
+import { badgeStyles, getSafeHref } from './announcementStyles';
 
 interface AnnouncementModalProps {
   announcement: Announcement;
@@ -17,6 +17,8 @@ export const AnnouncementModal: React.FC<AnnouncementModalProps> = ({ announceme
       document.body.style.overflow = overflow;
     };
   }, []);
+
+  const safeCtaHref = getSafeHref(announcement.cta?.href);
 
   return (
     <div
@@ -65,16 +67,27 @@ export const AnnouncementModal: React.FC<AnnouncementModalProps> = ({ announceme
                 {announcement.meta}
               </span>
               <div className="flex flex-wrap items-center gap-2">
-                {announcement.cta && (
-                  <a
-                    href={announcement.cta.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#FE007A] px-5 py-2.5 text-sm font-bold text-white shadow-md hover:bg-[#e0006c] transition-all"
-                  >
-                    {announcement.cta.label}
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
+                {announcement.cta && safeCtaHref && (
+                  safeCtaHref.startsWith('/') ? (
+                    <Link
+                      to={safeCtaHref}
+                      onClick={onClose}
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#FE007A] px-5 py-2.5 text-sm font-bold text-white shadow-md hover:bg-[#e0006c] transition-all"
+                    >
+                      {announcement.cta.label}
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                  ) : (
+                    <a
+                      href={safeCtaHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#FE007A] px-5 py-2.5 text-sm font-bold text-white shadow-md hover:bg-[#e0006c] transition-all"
+                    >
+                      {announcement.cta.label}
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  )
                 )}
                 <Link
                   to={`/anuncios/${announcement.slug}`}

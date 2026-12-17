@@ -1,12 +1,17 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Calendar, MapPin } from 'lucide-react';
-import { getActiveAnnouncements } from '../data';
+import { isAnnouncementActive } from '../data';
+import { useAnnouncements } from '../hooks/useCmsContent';
 import { Seo } from '../components/Seo';
 import { badgeStyles, resolveAssetUrl, accentStyles } from '../components/announcementStyles';
 
 export const AnnouncementsPage: React.FC = () => {
-  const announcements = getActiveAnnouncements();
+  const { announcements: rawAnnouncements, loading } = useAnnouncements();
+  const announcements = useMemo(
+    () => rawAnnouncements.filter((item) => isAnnouncementActive(item)),
+    [rawAnnouncements],
+  );
 
   return (
     <div className="min-h-[70vh] pt-32 lg:pt-40 pb-20">
@@ -28,11 +33,20 @@ export const AnnouncementsPage: React.FC = () => {
           Anuncios y convocatorias
         </h1>
         <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed">
-          Capacitaciones, convocatorias y novedades de AP Education. Explora cada anuncio para ver todos los detalles y
-          compartirlo con tu comunidad.
+          Capacitaciones, convocatorias y novedades de AP Education. Explora cada anuncio para ver
+          todos los detalles y compartirlo con tu comunidad.
         </p>
 
-        {announcements.length === 0 ? (
+        {loading && announcements.length === 0 ? (
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[0, 1, 2].map((skeleton) => (
+              <div
+                key={skeleton}
+                className="h-96 rounded-2xl border border-gray-200/80 dark:border-[#232252] bg-white dark:bg-[#151433] animate-pulse"
+              />
+            ))}
+          </div>
+        ) : announcements.length === 0 ? (
           <p className="mt-12 text-center text-gray-500 dark:text-gray-400">
             No hay anuncios vigentes por el momento. Vuelve pronto.
           </p>
@@ -67,7 +81,9 @@ export const AnnouncementsPage: React.FC = () => {
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`inline-flex items-center text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-full ${badgeStyles[announcement.type]}`}>
+                    <span
+                      className={`inline-flex items-center text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-full ${badgeStyles[announcement.type]}`}
+                    >
                       {announcement.type}
                     </span>
                     <span className="flex items-center gap-1.5 text-[11px] font-bold text-gray-500 dark:text-gray-400">
@@ -84,7 +100,9 @@ export const AnnouncementsPage: React.FC = () => {
                   </p>
 
                   <div className="mt-4 flex flex-1 items-end justify-between gap-3 pt-2">
-                    <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${accentStyles[announcement.type]}`}>
+                    <span
+                      className={`inline-flex items-center gap-1.5 text-xs font-bold ${accentStyles[announcement.type]}`}
+                    >
                       <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
                       {announcement.meta}
                     </span>

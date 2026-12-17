@@ -1,0 +1,722 @@
+.shell {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 16% 14%, rgba(71, 5, 237, 0.34), transparent 34%),
+    radial-gradient(circle at 86% 18%, rgba(254, 0, 122, 0.2), transparent 30%),
+    radial-gradient(circle at 82% 88%, rgba(0, 225, 155, 0.16), transparent 36%),
+    linear-gradient(135deg, #0d0c22 0%, #151433 52%, #0d0c22 100%);
+  font-family: var(--font-sans, 'Manrope', sans-serif);
+  color: #f4f4ff;
+}
+
+.ambientGlow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.ambientGlowOne {
+  top: -170px;
+  left: -120px;
+  background: rgba(71, 5, 237, 0.28);
+}
+
+.ambientGlowTwo {
+  right: -160px;
+  bottom: -190px;
+  background: rgba(254, 0, 122, 0.2);
+}
+
+.card {
+  position: relative;
+  width: min(1120px, 100%);
+  height: 660px;
+  overflow: hidden;
+  border-radius: 28px;
+  isolation: isolate;
+  background: linear-gradient(145deg, #151433 0%, #1c1a44 55%, #12112c 100%);
+  box-shadow:
+    0 34px 90px rgba(4, 3, 20, 0.56),
+    0 3px 14px rgba(0, 0, 0, 0.24);
+  border: 1px solid #232252;
+}
+
+.clipDefinitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.cardTexture {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 0.8px, transparent 0.8px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+}
+
+.backgroundBokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.bokehOne {
+  width: 96px;
+  height: 96px;
+  left: 6%;
+  top: 12%;
+  background: rgba(71, 5, 237, 0.22);
+}
+
+.bokehTwo {
+  width: 150px;
+  height: 150px;
+  right: 7%;
+  bottom: 4%;
+  background: rgba(254, 0, 122, 0.15);
+}
+
+.bokehThree {
+  width: 48px;
+  height: 48px;
+  right: 34%;
+  top: 8%;
+  background: rgba(0, 225, 155, 0.16);
+}
+
+.authForm {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  bottom: 0;
+  width: 56%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 36px;
+  transition: opacity 0.22s ease;
+}
+
+.loginForm {
+  right: 0;
+}
+
+.registerForm {
+  left: 0;
+}
+
+.formContent {
+  width: min(100%, 368px);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #00e19b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.formIntro {
+  margin: 10px 0 22px;
+  color: rgba(234, 234, 254, 0.74);
+  font-size: 13px;
+  line-height: 1.58;
+  max-width: 330px;
+}
+
+.alertBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.48;
+}
+
+.alertWarning {
+  background: rgba(255, 182, 0, 0.12);
+  border: 1px solid rgba(255, 182, 0, 0.36);
+  color: #ffe399;
+}
+
+.alertError {
+  background: rgba(254, 0, 122, 0.14);
+  border: 1px solid rgba(254, 0, 122, 0.42);
+  color: #ffd3e7;
+}
+
+.alertSuccess {
+  background: rgba(0, 225, 155, 0.14);
+  border: 1px solid rgba(0, 225, 155, 0.4);
+  color: #c8ffec;
+}
+
+.alertIcon {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.formField {
+  display: block;
+  margin-bottom: 15px;
+}
+
+.fieldLabel {
+  display: block;
+  margin: 0 0 7px;
+  color: rgba(234, 234, 254, 0.86);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+.fieldControl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #2b2963;
+  border-radius: 10px;
+  background: rgba(13, 12, 34, 0.72);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.fieldControl:focus-within {
+  border-color: #00e19b;
+  background: rgba(13, 12, 34, 0.92);
+  box-shadow: 0 0 0 3px rgba(0, 225, 155, 0.16);
+}
+
+.fieldIcon {
+  flex: 0 0 auto;
+  color: rgba(234, 234, 254, 0.56);
+}
+
+.fieldControl input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 0;
+  border: 0;
+  outline: 0;
+  color: #ffffff;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+}
+
+.fieldControl input::placeholder {
+  color: rgba(234, 234, 254, 0.4);
+}
+
+.fieldControl input:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.passwordControl {
+  padding-right: 10px;
+}
+
+.passwordToggle {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  color: rgba(234, 234, 254, 0.68);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.passwordToggle:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.passwordToggle:focus-visible {
+  outline: 2px solid #00e19b;
+  outline-offset: 2px;
+}
+
+.formOptions {
+  display: flex;
+  justify-content: flex-end;
+  margin: -2px 0 18px;
+}
+
+.textLink,
+.switchButton {
+  padding: 0;
+  border: 0;
+  color: #b7b5ff;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.textLink:hover,
+.switchButton:hover {
+  color: #00e19b;
+  text-decoration: underline;
+}
+
+.textLink:disabled,
+.switchButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.textLink:focus-visible,
+.switchButton:focus-visible,
+.backLink:focus-visible {
+  outline: 2px solid #00e19b;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.submitButton {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4705ed 0%, #fe007a 100%);
+  box-shadow: 0 10px 24px rgba(71, 5, 237, 0.34);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 28px rgba(254, 0, 122, 0.32);
+}
+
+.submitButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submitButton:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.submitButton:focus-visible {
+  outline: 2px solid #00e19b;
+  outline-offset: 2px;
+}
+
+.spinner {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.switchCopy {
+  margin: 18px 0 0;
+  color: rgba(234, 234, 254, 0.7);
+  font-size: 12px;
+  text-align: center;
+}
+
+.switchButton {
+  margin-left: 4px;
+  color: #00e19b;
+  font-weight: 700;
+}
+
+.footerLinks {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(234, 234, 254, 0.68);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.backLink:hover {
+  color: #ffffff;
+}
+
+.registerForm .formIntro {
+  margin-bottom: 18px;
+}
+
+.registerForm .formField {
+  margin-bottom: 12px;
+}
+
+.registerSubmit {
+  margin-top: 6px;
+}
+
+.whiteScenePanel {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(160deg, #ffffff 0%, #fafafe 58%, #f3eefc 100%);
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+.sceneSlot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.24s ease;
+}
+
+.sceneSlotLeft {
+  left: 0;
+}
+
+.sceneSlotRight {
+  right: 0;
+}
+
+.brandScene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px 20px;
+  color: #1c1c42;
+}
+
+.brandLockup {
+  position: absolute;
+  top: 24px;
+  left: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  z-index: 2;
+}
+
+.brandSceneRight .brandLockup {
+  left: auto;
+  right: 26px;
+  align-items: flex-end;
+}
+
+.brandLogo {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.brandBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #ede6fb;
+  color: #4705ed;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.steamIllustration {
+  display: block;
+  width: min(100%, 340px);
+  max-height: 68%;
+  overflow: visible;
+  filter: drop-shadow(0 16px 24px rgba(71, 5, 237, 0.1));
+}
+
+.sceneFooter {
+  position: absolute;
+  left: 34px;
+  bottom: 24px;
+  max-width: 245px;
+  margin: 0;
+  color: #5c5b82;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.brandSceneRight .sceneFooter {
+  left: auto;
+  right: 34px;
+  text-align: right;
+}
+
+.sparkTwinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.8s ease-in-out infinite alternate;
+}
+
+.sparkTwinkle:nth-of-type(2n) {
+  animation-delay: 0.75s;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.45;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+.toastMessage {
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 13px 20px;
+  border: 1px solid #2b2963;
+  border-radius: 999px;
+  color: #ffffff;
+  background: #151433;
+  box-shadow: 0 14px 38px rgba(4, 3, 20, 0.46);
+  font-size: 13px;
+  font-weight: 600;
+  animation: toastIn 0.25s ease-out;
+}
+
+.toastSparkle {
+  color: #00e19b;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 900px) {
+  .card {
+    height: 620px;
+  }
+
+  .authForm {
+    width: 52%;
+    padding: 32px 26px;
+  }
+
+  .sceneSlot {
+    width: 48%;
+  }
+
+  .brandScene {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .brandLockup {
+    left: 22px;
+  }
+
+  .brandSceneRight .brandLockup {
+    right: 22px;
+  }
+
+  .sceneFooter {
+    left: 24px;
+  }
+
+  .brandSceneRight .sceneFooter {
+    right: 24px;
+  }
+}
+
+@media (max-width: 680px) {
+  .shell {
+    padding: 14px;
+    align-items: flex-start;
+  }
+
+  .card {
+    height: auto;
+    min-height: calc(100dvh - 28px);
+    border-radius: 22px;
+  }
+
+  .whiteScenePanel {
+    height: 280px;
+    bottom: auto;
+    clip-path: polygon(0 0, 100% 0, 100% 84%, 78% 92%, 52% 100%, 24% 93%, 0 84%) !important;
+    -webkit-clip-path: polygon(0 0, 100% 0, 100% 84%, 78% 92%, 52% 100%, 24% 93%, 0 84%) !important;
+  }
+
+  .sceneSlot {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+
+  .brandScene {
+    padding: 20px 18px 26px;
+  }
+
+  .brandLockup {
+    top: 16px;
+    left: 18px;
+  }
+
+  .brandSceneRight .brandLockup {
+    left: 18px;
+    right: auto;
+    align-items: flex-start;
+  }
+
+  .brandLogo {
+    height: 26px;
+  }
+
+  .steamIllustration {
+    width: min(64%, 220px);
+    max-height: 68%;
+    margin-top: 34px;
+  }
+
+  .sceneFooter,
+  .brandSceneRight .sceneFooter {
+    display: none;
+  }
+
+  .authForm {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    padding: 292px 22px 28px;
+    align-items: flex-start;
+  }
+
+  .formContent {
+    width: min(100%, 400px);
+    margin: 0 auto;
+  }
+
+  .heading {
+    font-size: 28px;
+  }
+
+  .formIntro {
+    margin: 8px 0 18px;
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .authForm,
+  .sceneSlot,
+  .fieldControl,
+  .passwordToggle,
+  .textLink,
+  .switchButton,
+  .submitButton,
+  .backLink {
+    transition-duration: 0.01ms !important;
+  }
+
+  .sparkTwinkle,
+  .toastMessage,
+  .spinner {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

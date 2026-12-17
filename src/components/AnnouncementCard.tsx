@@ -1,7 +1,8 @@
 import React from 'react';
 import { Calendar, MapPin, ArrowUpRight, ZoomIn } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Announcement } from '../types';
-import { badgeStyles, resolveAssetUrl, accentStyles } from './announcementStyles';
+import { badgeStyles, resolveAssetUrl, accentStyles, getSafeHref } from './announcementStyles';
 
 interface AnnouncementCardProps {
   announcement: Announcement;
@@ -25,6 +26,8 @@ export const AnnouncementCard: React.FC<AnnouncementCardProps> = ({
       onSelect();
     }
   };
+
+  const safeCtaHref = getSafeHref(announcement.cta?.href);
 
   return (
     <article
@@ -100,17 +103,28 @@ export const AnnouncementCard: React.FC<AnnouncementCardProps> = ({
             {announcement.meta}
           </span>
 
-          {announcement.cta && (
-            <a
-              href={announcement.cta.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(event) => event.stopPropagation()}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#4705ED] px-5 py-2.5 text-xs font-bold text-white shadow-lg hover:bg-[#3a04c4] hover:-translate-y-0.5 transition-all"
-            >
-              {announcement.cta.label}
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+          {announcement.cta && safeCtaHref && (
+            safeCtaHref.startsWith('/') ? (
+              <Link
+                to={safeCtaHref}
+                onClick={(event) => event.stopPropagation()}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#4705ED] px-5 py-2.5 text-xs font-bold text-white shadow-lg hover:bg-[#3a04c4] hover:-translate-y-0.5 transition-all"
+              >
+                {announcement.cta.label}
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            ) : (
+              <a
+                href={safeCtaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(event) => event.stopPropagation()}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#4705ED] px-5 py-2.5 text-xs font-bold text-white shadow-lg hover:bg-[#3a04c4] hover:-translate-y-0.5 transition-all"
+              >
+                {announcement.cta.label}
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            )
           )}
         </div>
       </div>

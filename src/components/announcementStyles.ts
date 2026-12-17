@@ -1,7 +1,18 @@
 import { AnnouncementType } from '../types';
 
 export const resolveAssetUrl = (assetPath: string) =>
-  `${import.meta.env.BASE_URL}${assetPath.replace(/^\/+/, '')}`;
+  /^(https?:\/\/|data:)/i.test(assetPath)
+    ? assetPath
+    : `${import.meta.env.BASE_URL}${assetPath.replace(/^\/+/, '')}`;
+
+export const getSafeHref = (href?: string | null): string | null => {
+  if (!href) return null;
+  const trimmed = href.trim();
+  if (!trimmed) return null;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return trimmed;
+  return null;
+};
 
 export const badgeStyles: Record<AnnouncementType, string> = {
   Gratuito: 'bg-[#00E19B]/15 text-[#0C8C63] dark:text-[#00E19B]',
