@@ -47,6 +47,7 @@ async function main() {
 
   const routes = [
     '/',
+    '/admin',
     ...PROGRAMS.map((program) => program.route),
     '/anuncios',
     ...getActiveAnnouncements().map((announcement) => `/anuncios/${announcement.slug}`),

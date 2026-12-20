@@ -131,12 +131,12 @@ El comentario del propio script avisa de que, si cambia el contenido en `src/dat
 
 En **Authentication > Users** se crean los usuarios con correo y contraseña. Al crearse, el disparador del paso 3.3 les da rol `viewer`. Para que puedan entrar al panel de administración hay que subirlos a `admin`.
 
-El mismo `setup_complete.sql` deja la sentencia lista al final, comentada. Se descomenta y se rellenan los correos reales. Para este proyecto, los administradores confirmados son:
+El mismo `setup_complete.sql` deja la sentencia lista al final, comentada. Se descomenta y se rellenan los correos reales de las cuentas administradoras (no se publican en este repositorio):
 
 ```sql
 update public.profiles
 set role = 'admin', is_active = true
-where email in ('equipo@apeducationlatam.com', 'azahalia95@gmail.com');
+where email in ('admin1@ejemplo.com', 'admin2@ejemplo.com');
 ```
 
 El panel comprueba el rol leyendo `profiles` desde `AuthContext.tsx`: solo considera administrador a quien tiene `role === 'admin'` y `is_active === true`. El inicio de sesión usa `signInWithPassword`, y el restablecimiento de contraseña usa `resetPasswordForEmail`.

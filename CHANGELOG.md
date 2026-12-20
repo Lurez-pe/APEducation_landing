@@ -34,7 +34,7 @@ Cambios publicados en el repositorio para pruebas en producción; pendientes de 
 
 ### Documentación
 - Confirmado proyecto Supabase: `ap-education-web` (región `us-west-2`).
-- Confirmados administradores: `equipo@apeducationlatam.com`, `azahalia95@gmail.com`.
+- Confirmadas dos cuentas administradoras (correos fuera del repositorio público).
 - Regla: cada cambio en configuración o documentación de Supabase debe reflejarse en `docs/SUPABASE_SETUP.md` y en este changelog.
 
 ## [Sin versión] - 2026-12-15 (commiteado)
